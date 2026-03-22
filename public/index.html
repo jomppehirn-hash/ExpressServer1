@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Node & Express Server</title>
+
+<body>
+    <center>
+    <h1>Hello from node & express server!</h1>
+    <div id="sisältö"></div>
+    </center>
+    <script >
+        document.getElementById("sisältö").innerHTML = "<h>Ladataan herkkuja...</hr>"
+
+            fetch("http://localhost:3000/api/herkut")
+            .then(res => res.json())
+            .then(js => console.log(js))
+    </script>
+
+</body>
+
+</head>
+
+</html>
