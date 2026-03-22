@@ -8,15 +8,36 @@
 
 <body>
     <center>
-    <h1>Hello from node & express server!</h1>
+    <h1>herkkuja</h1>
     <div id="sisältö"></div>
     </center>
     <script >
-        document.getElementById("sisältö").innerHTML = "<h>Ladataan herkkuja...</hr>"
+        async function fetchData() { // async funktio fetchData, joka hakee dataa palvelimelta
+        document.getElementById("sisältö").innerHTML = "<h>Ladataan herkkuja...</hr>" // Näytä latausteksti, kun dataa haetaan
+        
+        var x = `<table><thead><th>Herkun nimi</th><th>Tuotekoodi</th></thead><tbody>` // Luo taulukko, johon herkkujen nimet ja id:t laitetaan
 
-            fetch("http://localhost:3000/api/herkut")
-            .then(res => res.json())
-            .then(js => console.log(js))
+            try {
+            const response = await fetch("http://localhost:3000/api/herkut") // Hae dataa palvelimelta, odota vastausta
+
+            const herkkudata = await response.json() // Muunna vastaus JSON-muotoon, odota muunnosta
+
+            await herkkudata.map(h => { // Käy läpi jokainen herkkuelementti dataobjektissa, odota map-funktion suoritusta
+                x += `<tr><td>${h.name}</td><td>${h.id}</td></tr>` // Lisää taulukkoon uusi rivi, jossa on herkun nimi ja id
+            })
+
+            x += `</tbody></table>` // Sulje taulukko
+            document.getElementById("sisältö").innerHTML = x // Näytä taulukko HTML-sivulla elementissä, jonka id on "sisältö"
+
+            } 
+            catch (error) {
+                console.error("Error fetchig data:", error);
+            }
+
+
+        }
+
+        fetchData() // Kutsu fetchData-funktiota, joka hakee dataa ja päivittää HTML-sivun
     </script>
 
 </body>
